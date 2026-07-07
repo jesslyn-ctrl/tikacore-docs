@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panduan Pengguna TiKACore – Sistem Manajemen Sekolah Tiara Kasih</title>
+</head>
+<body>
+<style>
+/* === TOKENS === */
+:root {
+  --bg: #F4F7F5;
+  --surface: #FFFFFF;
+  --border: #CDD8D3;
+  --text: #1D2B26;
+  --text-muted: #5C7068;
+  --heading: #0E2320;
+  --accent: #1C6157;
+  --accent-light: #E4EFEC;
+  --amber: #BF7E10;
+  --amber-light: #FAF1E0;
+  --sidebar-bg: #0E2320;
+  --sidebar-text: #91B8B0;
+  --sidebar-active: #F2C140;
+  --sidebar-hover: #FFFFFF;
+  --step-bg: #1C6157;
+  --table-head-bg: #1C6157;
+  --table-head-text: #FFFFFF;
+  --table-alt: #EEF4F1;
+  --note-bg: #E4EFEC;
+  --note-border: #1C6157;
+  --warn-bg: #FAF1E0;
+  --warn-border: #BF7E10;
+  --faq-q: #1C6157;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #091A17;
+    --surface: #112420;
+    --border: #1D3830;
+    --text: #D4E8E2;
+    --text-muted: #6BA89E;
+    --heading: #E4F2EE;
+    --accent: #38A991;
+    --accent-light: #0D2E28;
+    --amber: #D99D2A;
+    --amber-light: #201508;
+    --sidebar-bg: #060F0E;
+    --sidebar-text: #6BA89E;
+    --sidebar-active: #F2C140;
+    --sidebar-hover: #FFFFFF;
+    --step-bg: #38A991;
+    --table-head-bg: #163A34;
+    --table-head-text: #D4E8E2;
+    --table-alt: #0C2420;
+    --note-bg: #0D2E28;
+    --note-border: #38A991;
+    --warn-bg: #201508;
+    --warn-border: #D99D2A;
+    --faq-q: #38A991;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #091A17; --surface: #112420; --border: #1D3830;
+  --text: #D4E8E2; --text-muted: #6BA89E; --heading: #E4F2EE;
+  --accent: #38A991; --accent-light: #0D2E28;
+  --amber: #D99D2A; --amber-light: #201508;
+  --sidebar-bg: #060F0E; --sidebar-text: #6BA89E;
+  --sidebar-active: #F2C140; --sidebar-hover: #FFFFFF;
+  --step-bg: #38A991; --table-head-bg: #163A34; --table-head-text: #D4E8E2;
+  --table-alt: #0C2420; --note-bg: #0D2E28; --note-border: #38A991;
+  --warn-bg: #201508; --warn-border: #D99D2A; --faq-q: #38A991;
+}
+:root[data-theme="light"] {
+  --bg: #F4F7F5; --surface: #FFFFFF; --border: #CDD8D3;
+  --text: #1D2B26; --text-muted: #5C7068; --heading: #0E2320;
+  --accent: #1C6157; --accent-light: #E4EFEC;
+  --amber: #BF7E10; --amber-light: #FAF1E0;
+  --sidebar-bg: #0E2320; --sidebar-text: #91B8B0;
+  --sidebar-active: #F2C140; --sidebar-hover: #FFFFFF;
+  --step-bg: #1C6157; --table-head-bg: #1C6157; --table-head-text: #FFFFFF;
+  --table-alt: #EEF4F1; --note-bg: #E4EFEC; --note-border: #1C6157;
+  --warn-bg: #FAF1E0; --warn-border: #BF7E10; --faq-q: #1C6157;
+}
+
+/* === RESET & BASE === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; scroll-behavior: smooth; }
+body {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.72;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* === SIDEBAR === */
+.sidebar {
+  width: 248px;
+  min-width: 248px;
+  background: var(--sidebar-bg);
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.12) transparent;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 4px; }
+
+.sidebar-brand {
+  padding: 22px 18px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.brand-mark {
+  width: 36px; height: 36px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.brand-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #F0F5F3;
+  letter-spacing: 0.03em;
+}
+.brand-label {
+  font-size: 0.63rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--sidebar-text);
+  margin-top: 1px;
+}
+
+.nav-meta {
+  padding: 14px 18px 8px;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(255,255,255,0.25);
+}
+
+.nav-item {
+  display: block;
+}
+.nav-chapter-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--sidebar-text);
+  transition: color 0.15s;
+  letter-spacing: 0.01em;
+}
+.nav-chapter-btn:hover { color: var(--sidebar-hover); }
+.nav-chapter-btn.active { color: var(--sidebar-active); }
+.nav-chapter-btn .ch-num {
+  width: 18px; height: 18px;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.07);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--sidebar-text);
+  flex-shrink: 0;
+}
+.nav-chapter-btn .ch-arrow {
+  margin-left: auto;
+  font-size: 0.6rem;
+  opacity: 0.4;
+  transition: transform 0.2s;
+}
+.nav-item.open .ch-arrow { transform: rotate(90deg); }
+
+.nav-sub {
+  list-style: none;
+  display: none;
+  padding: 2px 0 6px;
+}
+.nav-item.open .nav-sub { display: block; }
+.nav-sub li a {
+  display: block;
+  padding: 5px 18px 5px 45px;
+  font-size: 0.71rem;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.15s, color 0.15s;
+}
+.nav-sub li a:hover { opacity: 1; color: #FFFFFF; }
+.nav-sub li.active-sec a { opacity: 1; color: var(--sidebar-active); }
+
+.sidebar-footer {
+  padding: 16px 18px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.2);
+  margin-top: auto;
+  line-height: 1.5;
+}
+
+/* === MAIN === */
+.main { margin-left: 248px; flex: 1; min-width: 0; }
+.content { max-width: 820px; margin: 0 auto; padding: 52px 44px 96px; }
+
+/* === COVER === */
+.cover {
+  padding: 20px 0 52px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+.cover-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.cover h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: var(--heading);
+  text-wrap: balance;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.cover-sub {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+.cover-meta {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.cover-meta-item { font-size: 0.8rem; }
+.cover-meta-item .label {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 2px;
+}
+.cover-meta-item .val { color: var(--heading); font-weight: 500; }
+
+/* === ROLE BADGES === */
+.roles {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.role-card {
+  flex: 1;
+  min-width: 200px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+.role-card .role-name {
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 5px;
+  color: var(--heading);
+}
+.role-card.adm { border-top: 3px solid var(--accent); }
+.role-card.tu { border-top: 3px solid var(--amber); }
+.role-card .role-name .badge {
+  display: inline-block;
+  font-size: 0.62rem;
+  padding: 1px 7px;
+  border-radius: 10px;
+  font-weight: 700;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.adm .badge { background: var(--accent-light); color: var(--accent); }
+.tu .badge { background: var(--amber-light); color: var(--amber); }
+.role-card .role-desc { font-size: 0.82rem; color: var(--text-muted); }
+
+/* === CHAPTERS === */
+.chapter {
+  padding-top: 52px;
+  border-top: 1px solid var(--border);
+  margin-top: 52px;
+}
+.chapter-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.ch-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--surface);
+  background: var(--accent);
+  padding: 4px 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  font-family: system-ui, sans-serif;
+}
+.chapter-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--heading);
+  text-wrap: balance;
+  line-height: 1.25;
+}
+
+/* === SECTIONS === */
+.section { margin-top: 34px; }
+.section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title .snum {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+.subsection { margin-top: 22px; }
+.subsection-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.subsection-title::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 14px;
+  background: var(--amber);
+  border-radius: 2px;
+}
+.subsection-title .only-badge {
+  font-size: 0.62rem;
+  padding: 1px 7px;
+  background: var(--amber-light);
+  color: var(--amber);
+  border-radius: 10px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 700;
+  border: 1px solid var(--amber);
+}
+
+p { margin-bottom: 12px; }
+
+/* === STEPS === */
+.steps {
+  list-style: none;
+  counter-reset: steps;
+  margin: 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.step {
+  counter-increment: steps;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.step::before {
+  content: counter(steps);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+  background: var(--step-bg);
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 700;
+  margin-top: 3px;
+  font-family: system-ui, sans-serif;
+}
+.step-body { flex: 1; padding-top: 2px; }
+.step-body strong { color: var(--heading); }
+
+/* === TABLES === */
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+thead th {
+  background: var(--table-head-bg);
+  color: var(--table-head-text);
+  font-weight: 600;
+  text-align: left;
+  padding: 9px 14px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  font-family: system-ui, sans-serif;
+}
+tbody tr:nth-child(even) { background: var(--table-alt); }
+tbody tr { transition: background 0.1s; }
+tbody td { padding: 8px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tbody tr:last-child td { border-bottom: none; }
+td em { font-size: 0.8rem; color: var(--text-muted); font-style: normal; }
+.req { color: var(--amber); font-weight: 700; }
+
+/* === CALLOUTS === */
+.note, .warn, .tip {
+  border-left: 3px solid var(--note-border);
+  background: var(--note-bg);
+  padding: 11px 15px;
+  border-radius: 0 5px 5px 0;
+  margin: 14px 0;
+  font-size: 0.86rem;
+}
+.warn { border-color: var(--warn-border); background: var(--warn-bg); }
+.note-label, .warn-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.warn .warn-label { color: var(--amber); }
+
+/* === TAB CARDS === */
+.tab-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.tab-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  border-top: 2px solid var(--accent);
+}
+.tab-card.amber { border-top-color: var(--amber); }
+.tab-card .tab-name {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--heading);
+  margin-bottom: 4px;
+}
+.tab-card .tab-desc { font-size: 0.75rem; color: var(--text-muted); }
+
+/* === ACCESS TABLE === */
+.access-table { width: 100%; }
+.access-table .check { color: var(--accent); font-weight: 700; }
+.access-table .cross { color: var(--border); }
+
+/* === FAQ === */
+.faq-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.faq-item:last-child { border-bottom: none; }
+.faq-q {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--heading);
+  margin-bottom: 8px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.faq-q::before {
+  content: 'T';
+  display: flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; min-width: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 700;
+  margin-top: 1px;
+  font-family: system-ui, sans-serif;
+}
+.faq-a { font-size: 0.88rem; color: var(--text); padding-left: 32px; }
+
+/* === DIVIDER === */
+hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* === FOOTER === */
+.doc-footer {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-align: center;
+  font-style: italic;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 820px) {
+  .sidebar { width: 100%; min-width: 0; position: relative; height: auto; }
+  .main { margin-left: 0; }
+  .content { padding: 28px 20px 64px; }
+  .cover h1 { font-size: 2rem; }
+  .chapter-title { font-size: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ch-arrow { transition: none; }
+}
+</style>
+
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-mark">📋</div>
+    <div>
+      <div class="brand-name">TiKACore</div>
+      <div class="brand-label">Panduan Pengguna</div>
+    </div>
+  </div>
+
+  <div class="nav-meta">Daftar Isi</div>
+
+  <nav id="nav">
+    <div class="nav-item open" id="nav-0">
+      <button class="nav-chapter-btn active" onclick="toggleNav(0)">
+        <span class="ch-num">—</span> Pendahuluan &amp; Login
+        <span class="ch-arrow">▶</span>
+      </button>
+      <ul class="nav-sub">
+        <li><a href="#bab1">1. Pendahuluan</a></li>
+        <li><a href="#bab2">2. Login &amp; Logout</a></li>
+        <li><a href="#bab3">3. Navigasi</a></li>
+        <li><a href="#bab4">4. Profil Pengguna</a></li>
+      </ul>
+    </div>
+    <div class="nav-item" id="nav-1">
+      <button class="nav-chapter-btn" onclick="toggleNav(1)">
+        <span class="ch-num">5</span> Transaksi
+        <span class="ch-arrow">▶</span>
+      </button>
+      <ul class="nav-sub">
+        <li><a href="#sec51">5.1 Pembayaran Bulanan</a></li>
+        <li><a href="#sec52">5.2 Penjualan Formulir</a></li>
+        <li><a href="#sec53">5.3 Penjualan Barang</a></li>
+        <li><a href="#sec54">5.4 Pemesanan Barang</a></li>
+      </ul>
+    </div>
+    <div class="nav-item" id="nav-2">
+      <button class="nav-chapter-btn" onclick="toggleNav(2)">
+        <span class="ch-num">6</span> Data Master
+        <span class="ch-arrow">▶</span>
+      </button>
+      <ul class="nav-sub">
+        <li><a href="#sec61">6.1 Data Barang</a></li>
+        <li><a href="#sec62">6.2 Kategori Barang</a></li>
+        <li><a href="#sec63">6.3 Data Siswa</a></li>
+        <li><a href="#sec64">6.4 Konfigurasi Ekskul</a></li>
+        <li><a href="#sec65">6.5 Uang SPP</a></li>
+        <li><a href="#sec66">6.6 Uang Alat</a></li>
+        <li><a href="#sec67">6.7 Uang Ekskul</a></li>
+        <li><a href="#sec68">6.8 Data User</a></li>
+      </ul>
+    </div>
+    <div class="nav-item" id="nav-3">
+      <button class="nav-chapter-btn" onclick="toggleNav(3)">
+        <span class="ch-num">7</span> Laporan
+        <span class="ch-arrow">▶</span>
+      </button>
+      <ul class="nav-sub">
+        <li><a href="#sec71">7.1 Laporan Transaksi</a></li>
+        <li><a href="#sec72">7.2 Laporan Belum Lunas</a></li>
+      </ul>
+    </div>
+    <div class="nav-item" id="nav-4">
+      <button class="nav-chapter-btn" onclick="toggleNav(4)">
+        <span class="ch-num">8</span> Panduan Per Peran
+        <span class="ch-arrow">▶</span>
+      </button>
+      <ul class="nav-sub">
+        <li><a href="#sec81">8.1 Super Admin</a></li>
+        <li><a href="#sec82">8.2 Tata Usaha</a></li>
+      </ul>
+    </div>
+    <div class="nav-item" id="nav-5">
+      <button class="nav-chapter-btn" onclick="toggleNav(5)">
+        <span class="ch-num">?</span> FAQ
+        <span class="ch-arrow">▶</span>
+      </button>
+      <ul class="nav-sub">
+        <li><a href="#faq">Pertanyaan Umum</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    Versi 1.0 &nbsp;·&nbsp; Juli 2026<br>
+    Sekolah Tiara Kasih
+  </div>
+</div>
+
+<main class="main">
+  <div class="content">
+
+    <!-- COVER -->
+    <section class="cover" id="cover">
+      <div class="cover-eyebrow">Sistem Manajemen Sekolah</div>
+      <h1>Panduan Pengguna<br>TiKACore</h1>
+      <p class="cover-sub">Sistem Manajemen Administrasi &amp; Keuangan Sekolah Tiara Kasih</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item"><span class="label">Versi</span><span class="val">1.0</span></div>
+        <div class="cover-meta-item"><span class="label">Tanggal</span><span class="val">Juli 2026</span></div>
+        <div class="cover-meta-item"><span class="label">Platform</span><span class="val">Web Application</span></div>
+        <div class="cover-meta-item"><span class="label">Pengguna</span><span class="val">Super Admin &amp; Tata Usaha</span></div>
+      </div>
+    </section>
+
+    <!-- BAB 1 -->
+    <section class="chapter" id="bab1">
+      <div class="chapter-header">
+        <span class="ch-badge">BAB 1</span>
+        <h2 class="chapter-title">Pendahuluan</h2>
+      </div>
+      <p>TiKACore adalah sistem manajemen sekolah berbasis web yang dirancang khusus untuk Sekolah Tiara Kasih. Sistem ini membantu tim Tata Usaha (TU) dan Admin Sekolah dalam mengelola transaksi keuangan, data inventaris, data siswa, serta laporan secara efisien dan akurat.</p>
+
+      <div class="section" id="peran">
+        <div class="section-title"><span class="snum">1.1</span> Peran Pengguna</div>
+        <p>TiKACore memiliki dua peran utama dengan tingkat akses yang berbeda:</p>
+        <div class="roles">
+          <div class="role-card adm">
+            <div class="role-name">Super Admin <span class="badge">ADM</span></div>
+            <div class="role-desc">Akses penuh ke seluruh modul termasuk master data, transaksi, laporan, dan manajemen user. Dapat membuat, melihat, dan <strong>membatalkan</strong> transaksi.</div>
+          </div>
+          <div class="role-card tu">
+            <div class="role-name">Tata Usaha <span class="badge">TU</span></div>
+            <div class="role-desc">Dapat membuat dan melihat transaksi. <strong>Tidak dapat</strong> membatalkan transaksi atau mengakses menu Data User.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 2 -->
+    <section class="chapter" id="bab2">
+      <div class="chapter-header">
+        <span class="ch-badge">BAB 2</span>
+        <h2 class="chapter-title">Akses Sistem &amp; Login</h2>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="snum">2.1</span> Membuka Aplikasi</div>
+        <p>Buka browser (Chrome, Firefox, atau Edge) dan masukkan alamat URL sistem TiKACore yang telah diberikan oleh administrator sekolah Anda.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="snum">2.2</span> Login ke Sistem</div>
+        <ol class="steps">
+          <li class="step"><div class="step-body">Pada halaman login, masukkan <strong>User ID</strong> Anda pada kolom yang tersedia.</div></li>
+          <li class="step"><div class="step-body">Masukkan <strong>Password</strong> pada kolom password.</div></li>
+          <li class="step"><div class="step-body">Klik tombol <strong>Login</strong>. Jika berhasil, Anda akan diarahkan ke halaman Dashboard.</div></li>
+        </ol>
+        <div class="note">
+          <div class="note-label">Catatan</div>
+          Tombol Login tidak dapat diklik jika kolom User ID atau Password masih kosong. Pastikan tidak ada spasi berlebihan saat mengisi User ID.
+        </div>
+        <p style="margin-top:14px;font-weight:600;font-size:0.85rem;color:var(--heading);">Pesan Error yang Mungkin Muncul:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Pesan Error</th><th>Penyebab</th></tr></thead>
+            <tbody>
+              <tr><td>User ID atau password salah</td><td>User ID atau password yang dimasukkan tidak sesuai</td></tr>
+              <tr><td>User tidak terdaftar</td><td>Akun belum terdaftar di sistem</td></tr>
+              <tr><td>Akun anda tidak aktif</td><td>Akun telah dinonaktifkan oleh Admin</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="snum">2.3</span> Logout dari Sistem</div>
+        <ol class="steps">
+          <li class="step"><div class="step-body">Klik <strong>nama pengguna</strong> di pojok kanan atas header.</div></li>
+          <li class="step"><div class="step-body">Pilih <strong>Logout</strong> dari menu dropdown yang muncul.</div></li>
+          <li class="step"><div class="step-body">Konfirmasi logout pada dialog yang muncul dengan klik <strong>Ya, Logout</strong>.</div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- BAB 3 -->
+    <section class="chapter" id="bab3">
+      <div class="chapter-header">
+        <span class="ch-badge">BAB 3</span>
+        <h2 class="chapter-title">Navigasi Utama</h2>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="snum">3.1</span> Header (Bagian Atas)</div>
+        <p>Di bagian kanan atas halaman terdapat nama pengguna yang sedang login. Klik nama tersebut untuk membuka dropdown dengan pilihan:</p>
+        <ul style="padding-left:1.2rem;margin:8px 0;display:flex;flex-direction:column;gap:5px;font-size:0.9rem;">
+          <li><strong>Profil Saya</strong> – Menuju halaman profil pengguna</li>
+          <li><strong>Logout</strong> – Keluar dari sistem</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="snum">3.2</span> Sidebar (Menu Kiri)</div>
+        <p>Sidebar berisi menu utama yang dapat diklik untuk membuka sub-menu. Klik ikon panah di sebelah nama menu untuk membuka atau menutup sub-menu.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Menu</th><th>Sub-Menu yang Tersedia</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Transaksi</strong></td><td>Pembayaran Bulanan, Penjualan Formulir, Penjualan Barang, Pemesanan Barang</td></tr>
+              <tr><td><strong>Informasi</strong></td><td>Data Barang, Kategori Barang, Data Siswa, Konfigurasi Ekskul, Uang SPP, Uang Alat, Uang Ekskul, Data User</td></tr>
+              <tr><td><strong>Laporan</strong></td><td>Laporan Transaksi, Laporan Belum Lunas</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 4 -->
+    <section class="chapter" id="bab4">
+      <div class="chapter-header">
+        <span class="ch-badge">BAB 4</span>
+        <h2 class="chapter-title">Profil Pengguna</h2>
+      </div>
+      <p>Halaman Profil Saya menampilkan informasi akun pengguna yang sedang login dan memungkinkan perubahan nama serta password.</p>
+
+      <div class="section">
+        <div class="section-title"><span class="snum">4.1</span> Membuka Halaman Profil</div>
+        <p>Terdapat dua cara untuk mengakses halaman Profil Saya:</p>
+        <ul style="padding-left:1.2rem;margin:8px 0;display:flex;flex-direction:column;gap:5px;font-size:0.9rem;">
+          <li>Klik nama pengguna di header (kanan atas) → pilih <strong>Profil Saya</strong></li>
+          <li>Klik menu <strong>Profil Saya</strong> di bagian bawah sidebar</li>
+        </ul>
+        <p style="margin-top:12px;">Informasi yang ditampilkan:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Field</th><th>Keterangan</th><th>Dapat Diubah?</th></tr></thead>
+            <tbody>
+              <tr><td><strong>User ID</strong></td><td>ID unik untuk login</td><td>Tidak</td></tr>
+              <tr><td><strong>Nama</strong></td><td>Nama lengkap pengguna</td><td>Ya</td></tr>
+              <tr><td><strong>Peran</strong></td><td>Super Admin / Tata Usaha</td><td>Tidak</td></tr>
+              <tr><td><strong>Status</strong></td><td>Aktif / Tidak Aktif</td><td>Tidak</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="snum">4.2</span> Mengubah Nama</div>
+        <ol class="steps">
+          <li class="step"><div class="step-body">Klik tombol <strong>Ganti Nama</strong> pada halaman Profil Saya.</div></li>
+          <li class="step"><div class="step-body">Masukkan nama baru pada kolom yang tersedia.</div></li>
+          <li class="step"><div class="step-body">Klik <strong>Simpan</strong> untuk menyimpan perubahan.</div></li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="snum">4.3</span> Mengubah Password</div>
+        <ol class="steps">
+          <li class="step"><div class="step-body">Klik tombol <strong>Ganti Password</strong> pada halaman Profil Saya.</div></li>
+          <li class="step"><div class="step-body">Masukkan <strong>Password Baru</strong> pada kolom yang tersedia.</div></li>
+          <li class="step"><div class="step-body">Masukkan kembali password pada kolom <strong>Konfirmasi Password</strong>.</div></li>
+          <li class="step"><div class="step-body">Klik <strong>Simpan</strong> untuk menyimpan perubahan.</div></li>
+        </ol>
+        <div class="warn" style="margin-top:12px;">
+          <div class="warn-label">Perhatian</div>
+          Jika Password dan Konfirmasi Password tidak sama, akan muncul pesan error: <em>"Konfirmasi password tidak sesuai dengan password yang Anda masukkan"</em>. Pastikan kedua kolom diisi identik.
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 5 -->
+    <section class="chapter" id="bab5">
+      <div class="chapter-header">
+        <span class="ch-badge">BAB 5</span>
+        <h2 class="chapter-title">Modul Transaksi</h2>
+      </div>
+      <p>Modul Transaksi digunakan untuk mencatat dan mengelola seluruh transaksi keuangan di Sekolah Tiara Kasih. Setiap jenis transaksi memiliki alur dan formulir tersendiri.</p>
+
+      <!-- 5.1 -->
+      <div class="section" id="sec51">
+        <div class="section-title"><span class="snum">5.1</span> Pembayaran Bulanan</div>
+        <p>Menu ini digunakan untuk mencatat pembayaran bulanan siswa, meliputi SPP (uang sekolah), uang alat, retret, dan lain-lain (ekskul, dll.).</p>
+
+        <div class="subsection">
+          <div class="subsection-title">Daftar Riwayat Transaksi</div>
+          <p><strong>Untuk Tata Usaha (TU):</strong></p>
+          <div class="tab-group">
+            <div class="tab-card"><div class="tab-name">Selesai</div><div class="tab-desc">Transaksi yang telah selesai, diurutkan dari tanggal terbaru</div></div>
+            <div class="tab-card amber"><div class="tab-name">Dibatalkan</div><div class="tab-desc">Transaksi yang telah dibatalkan oleh Super Admin</div></div>
+          </div>
+          <p style="margin-top:8px;"><strong>Untuk Super Admin (ADM):</strong></p>
+          <div class="tab-group">
+            <div class="tab-card"><div class="tab-name">Transaksi ADM</div><div class="tab-desc">Transaksi yang dibuat oleh Super Admin yang sedang login</div></div>
+            <div class="tab-card"><div class="tab-name">Transaksi TU</div><div class="tab-desc">Transaksi yang dibuat oleh semua user Tata Usaha</div></div>
+            <div class="tab-card amber"><div class="tab-name">Dibatalkan</div><div class="tab-desc">Transaksi yang telah dibatalkan</div></div>
+          </div>
+          <div class="table-wrap" style="margin-top:14px;">
+            <table>
+              <thead><tr><th>Kolom</th><th>Keterangan</th></tr></thead>
+              <tbody>
+                <tr><td><strong>No. Transaksi</strong></td><td>Nomor urut transaksi</td></tr>
+                <tr><td><strong>Kode Siswa</strong></td><td>6 digit kode unik siswa</td></tr>
+                <tr><td><strong>Nama Siswa</strong></td><td>Nama siswa terkait transaksi</td></tr>
+                <tr><td><strong>Total Transaksi</strong></td><td>Total nominal pembayaran (Rupiah)</td></tr>
+                <tr><td><strong>Dibuat Pada</strong></td><td>Tanggal dan waktu transaksi (DD/MM/YYYY - HH:MM:SS)</td></tr>
+                <tr><td><strong>Cetak Bukti</strong></td><td>Ikon unduh bukti transaksi format PDF</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note" style="margin-top:10px;">
+            <div class="note-label">Fitur Filter</div>
+            Gunakan kolom <strong>Cari</strong> untuk mencari berdasarkan No. Transaksi, Kode Siswa, atau Nama Siswa. Gunakan <strong>Filter Tanggal</strong> untuk memilih rentang tanggal mulai dan selesai.
+          </div>
+        </div>
+
+        <div class="subsection" style="margin-top:24px;">
+          <div class="subsection-title">Membuat Transaksi Baru</div>
+          <ol class="steps">
+            <li class="step"><div class="step-body">Klik tombol <strong>Tambah Transaksi</strong> pada halaman daftar.</div></li>
+            <li class="step"><div class="step-body">Isi bagian <strong>Informasi Siswa</strong> — masukkan Kode Siswa (6 digit), lalu pilih dari dropdown. Nama Siswa, Kelas, dan Jenis Kelamin akan terisi otomatis.</div></li>
+            <li class="step"><div class="step-body">Pilih <strong>Jenis Tagihan</strong>: SPP, Alat, Retret, dan/atau Lain-lain.</div></li>
+            <li class="step"><div class="step-body">Isi detail setiap seksi tagihan yang dipilih (lihat tabel di bawah).</div></li>
+            <li class="step"><div class="step-body">Pilih <strong>Metode Pembayaran</strong>: Transfer Bank (BCA/Panin) atau Tunai.</div></li>
+            <li class="step"><div class="step-body">Periksa <strong>Ringkasan Tagihan</strong> dan total yang terhitung otomatis.</div></li>
+            <li class="step"><div class="step-body">Klik <strong>Simpan</strong> untuk menyimpan, lalu klik <strong>Unduh Tagihan</strong> untuk mengunduh bukti PDF.</div></li>
+          </ol>
+
+          <p style="margin-top:18px;font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted);">Detail Seksi SPP (Uang Sekolah)</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Field</th><th>Keterangan</th></tr></thead>
+              <tbody>
+                <tr><td>Pembayaran 1 Tahun</td><td>Centang untuk memilih semua bulan yang belum lunas sekaligus</td></tr>
+                <tr><td>Bulan</td><td>Daftar bulan dalam tahun ajaran (Juli–Juni). Centang bulan yang dibayar. Bulan <strong>Lunas</strong> tidak dapat dicentang.</td></tr>
+                <tr><td>Tahun Ajaran</td><td>Terisi otomatis</td></tr>
+                <tr><td>Tagihan per Bulan</td><td>Nominal SPP per bulan (Rupiah)</td></tr>
+                <tr><td>Pengurangan (Diskon)</td><td>Ditampilkan jika siswa memiliki diskon SPP</td></tr>
+                <tr><td>Denda</td><td>Masukkan nominal denda keterlambatan jika ada</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p style="margin-top:14px;font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted);">Detail Seksi Lain-lain (Ekskul &amp; Lainnya)</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Field</th><th>Keterangan</th></tr></thead>
+              <tbody>
+                <tr><td>Jenis Pembayaran</td><td>Nama kegiatan (ekskul, dll.)</td></tr>
+                <tr><td>Bulan</td><td>Bulan tagihan</td></tr>
+                <tr><td>Biaya</td><td>Nominal tagihan</td></tr>
+                <tr><td>Checkbox</td><td>Centang untuk menyertakan dalam transaksi</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">Membatalkan Transaksi <span class="only-badge">Super Admin Only</span></div>
+          <ol class="steps">
+            <li class="step"><div class="step-body">Buka halaman <strong>detail transaksi</strong> yang ingin dibatalkan.</div></li>
+            <li class="step"><div class="step-body">Klik tombol <strong>Batalkan Transaksi</strong> (hanya tersedia untuk Super Admin).</div></li>
+            <li class="step"><div class="step-body">Konfirmasi pembatalan pada dialog yang muncul. Transaksi akan berpindah ke tab <strong>Dibatalkan</strong>.</div></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 5.2 -->
+      <div class="section" id="sec52" style="margin-top:36px;">
+        <div class="section-title"><span class="snum">5.2</span> Penjualan Formulir</div>
+        <p>Menu ini digunakan untuk mencatat penjualan formulir pendaftaran siswa baru.</p>
+
+        <div class="subsection">
+          <div class="subsection-title">Membuat Transaksi Penjualan Formulir</div>
+          <ol class="steps">
+            <li class="step"><div class="step-body">Klik <strong>Tambah Transaksi</strong>.</div></li>
+            <li class="step"><div class="step-body">Isi formulir berikut:</div></li>
+          </ol>
+          <div class="table-wrap" style="margin-top:10px;margin-left:36px;">
+            <table>
+              <thead><tr><th>Field</th><th>Keterangan</th></tr></thead>
+              <tbody>
+                <tr><td>No. Formulir <span class="req">*</span></td><td>Nomor formulir pendaftaran</td></tr>
+                <tr><td>Nama Siswa <span class="req">*</span></td><td>Nama calon siswa yang mendaftar</td></tr>
+                <tr><td>Kelas <span class="req">*</span></td><td>Tingkatan kelas tujuan pendaftaran (dropdown)</td></tr>
+                <tr><td>Biaya <span class="req">*</span></td><td>Biaya pendaftaran dalam Rupiah</td></tr>
+                <tr><td>Nama Orang Tua/Wali <span class="req">*</span></td><td>Nama orang tua atau wali</td></tr>
+                <tr><td>No. HP Orang Tua/Wali <span class="req">*</span></td><td>Nomor handphone (dimulai dengan 08)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol class="steps" style="margin-top:10px;counter-reset:steps 2;">
+            <li class="step"><div class="step-body">Klik <strong>Simpan</strong> untuk menyimpan transaksi.</div></li>
+            <li class="step"><div class="step-body">Klik <strong>Unduh Bukti</strong> untuk mengunduh PDF bukti transaksi.</div></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 5.3 -->
+      <div class="section" id="sec53" style="margin-top:36px;">
+        <div class="section-title"><span class="snum">5.3</span> Penjualan Barang</div>
+        <p>Menu ini digunakan untuk mencatat penjualan barang (seragam, buku, ATK, dll.) kepada siswa atau wali.</p>
+
+        <div class="subsection">
+          <div class="subsection-title">Membuat Transaksi Penjualan Barang</div>
+          <ol class="steps">
+            <li class="step"><div class="step-body">Klik <strong>Tambah Transaksi</strong>.</div></li>
+            <li class="step"><div class="step-body">Pilih <strong>Kategori Barang</strong> dari dropdown untuk menampilkan daftar barang yang tersedia.</div></li>
+            <li class="step"><div class="step-body">Pada tabel barang, masukkan <strong>jumlah (qty)</strong> untuk setiap barang yang akan dijual.</div></li>
+            <li class="step"><div class="step-body">Centang barang yang dipilih. Total harga akan terhitung otomatis.</div></li>
+            <li class="step"><div class="step-body">Pilih <strong>Metode Pembayaran</strong> (Tunai/Transfer).</div></li>
+            <li class="step"><div class="step-body">Klik <strong>Simpan</strong>, lalu <strong>Unduh Bukti</strong> untuk mendapatkan PDF.</div></li>
+          </ol>
+        </div>
+
+        <div class="note" style="margin-top:12px;">
+          <div class="note-label">Filter Tanggal</div>
+          Filter riwayat transaksi maksimal untuk rentang <strong>3 bulan terakhir</strong>.
+        </div>
+      </div>
+
+      <!-- 5.4 -->
+      <div class="section" id="sec54" style="margin-top:36px;">
+        <div class="section-title"><span class="snum">5.4</span> Pemesanan Barang</div>
+        <p>Menu ini digunakan untuk mencatat pemesanan barang oleh siswa (misalnya seragam, buku pelajaran, dll.).</p>
+
+        <div class="subsection">
+          <div class="subsection-title">Membuat Transaksi Pemesanan Barang</div>
+          <ol class="steps">
+            <li class="step"><div class="step-body">Klik <strong>Tambah Transaksi</strong>.</div></li>
+            <li class="step"><div class="step-body">Pilih <strong>Kode Siswa</strong> dari dropdown (ketik untuk mencari berdasarkan kode atau nama).</div></li>
+            <li class="step"><div class="step-body">Pilih <strong>Kategori Barang</strong>.</div></li>
+            <li class="step"><div class="step-body">Masukkan jumlah pesanan untuk setiap barang, centang barang yang dipesan. Total harga terhitung otomatis.</div></li>
+            <li class="step"><div class="step-body">Klik <strong>Simpan</strong>, lalu <strong>Unduh Bukti</strong> untuk mendapatkan PDF.</div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 6 -->
+    <section class="chapter" id="bab6">
+      <div class="chapter-header">
+        <span class="ch-badge">BAB 6</span>
+        <h2 class="chapter-title">Modul Informasi (Data Master)</h2>
+      </div>
+      <p>Modul Informasi digunakan untuk mengelola data master yang menjadi referensi seluruh modul transaksi dan laporan. Perubahan data master akan langsung berdampak pada transaksi baru yang dibuat setelahnya.</p>
+
+      <!-- 6.1 -->
+      <div class="section" id="sec61">
+        <div class="section-title"><span class="snum">6.1</span> Data Barang</div>
+        <p>Mengelola inventaris barang sekolah seperti seragam, buku, ATK, dan lainnya.</p>
+
+        <div class="subsection">
+          <div class="subsection-title">Melihat &amp; Mencari Barang</div>
+          <ol class="steps">
+            <li class="step"><div class="step-body">Klik <strong>Informasi → Data Barang</strong> di sidebar.</div></li>
+            <li class="step"><div class="step-body">Daftar barang ditampilkan dengan: Kode, Nama, Kategori, Stok, Harga Satuan, Satuan (UOM).</div></li>
+            <li class="step"><div class="step-body">Gunakan <strong>Cari</strong> untuk mencari berdasarkan nama/kode, atau filter <strong>Kategori</strong> untuk menyaring per kategori.</div></li>
+          </ol>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">Menambah Data Barang</div>
+          <ol class="steps">
+            <li class="step"><div class="step-body">Klik tombol <strong>Tambah</strong>.</div></li>
+            <li class="step"><div class="step-body">Isi formulir data barang:</div></li>
+          </ol>
+          <div class="table-wrap" style="margin:10px 0 10px 36px;">
+            <table>
+              <thead><tr><th>Field</th><th>Keterangan</th></tr></thead>
+              <tbody>
+                <tr><td>Kode Barang <span class="req">*</span></td><td>Kode unik barang</td></tr>
+                <tr><td>Nama Barang <span class="req">*</span></td><td>Nama barang</td></tr>
+                <tr><td>Kategori <span class="req">*</span></td><td>Pilih kategori dari dropdown</td></tr>
+                <tr><td>Stok <span class="req">*</span></td><td>Jumlah stok awal</td></tr>
+                <tr><td>Harga Satuan <span class="req">*</span></td><td>Harga per satuan (Rupiah)</td></tr>
+                <tr><td>Satuan (UOM) <span class="req">*</span></td><td>pcs, set, buah, dll.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol class="steps" style="counter-reset:steps 2;">
+            <li class="step"><div class="step-body">Klik <strong>Simpan</strong>.</div></li>
+          </ol>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">Mengedit &amp; Melihat Detail Barang</div>
+          <p style="font-size:0.88rem;">Klik tombol <strong>Edit</strong> pada baris barang, atau klik nama barang untuk membuka detail yang mencakup riwayat stok masuk dan keluar. Ubah data yang diperlukan, lalu klik <strong>Simpan</strong>.</p>
+        </div>
+      </div>
+
+      <!-- 6.2 -->
+      <div class="section" id="sec62">
+        <div class="section-title"><span class="snum">6.2</span> Data Kategori Barang</div>
+        <p>Mengelola pengelompokan barang (mis: Seragam, Buku, ATK). Kategori ini digunakan sebagai filter di modul transaksi.</p>
+        <ol class="steps">
+          <li class="step"><div class="step-body">Klik <strong>Informasi → Kategori Barang</strong>.</div></li>
+          <li class="step"><div class="step-body">Untuk menambah: klik <strong>Tambah</strong> → isi <strong>Kode Kategori</strong> dan <strong>Nama Kategori</strong> → klik <strong>Simpan</strong>.</div></li>
+          <li class="step"><div class="step-body">Untuk mengedit: klik tombol <strong>Edit</strong> pada baris yang diinginkan → ubah → <strong>Simpan</strong>.</div></li>
+        </ol>
+      </div>
+
+      <!-- 6.3 -->
+      <div class="section" id="sec63">
+        <div class="section-title"><span class="snum">6.3</span> Data Siswa</div>
+        <p>Mengelola data master siswa yang terdaftar. Data siswa digunakan sebagai referensi di seluruh modul transaksi.</p>
+
+        <div class="subsection">
+          <div class="subsection-title">Menambah Data Siswa</div>
+          <ol class="steps">
+            <li class="step"><div class="step-body">Klik <strong>Informasi → Data Siswa</strong> → klik <strong>Tambah</strong>.</div></li>
+            <li class="step"><div class="step-body">Isi formulir data siswa:</div></li>
+          </ol>
+          <div class="table-wrap" style="margin:10px 0 10px 36px;">
+            <table>
+              <thead><tr><th>Field</th><th>Keterangan</th></tr></thead>
+              <tbody>
+                <tr><td>Kode Siswa <span class="req">*</span></td><td>6 digit kode unik (mis: 261004)</td></tr>
+                <tr><td>Nama Siswa <span class="req">*</span></td><td>Nama lengkap siswa</td></tr>
+                <tr><td>Jenis Kelamin</td><td>L / P</td></tr>
+                <tr><td>Agama</td><td>Agama siswa</td></tr>
+                <tr><td>Tanggal &amp; Tempat Lahir</td><td>Tanggal dan kota lahir</td></tr>
+                <tr><td>Bulan Masuk</td><td>Bulan pertama siswa masuk</td></tr>
+                <tr><td>Alamat</td><td>Alamat lengkap</td></tr>
+                <tr><td>Diskon SPP</td><td>Nominal diskon SPP (jika ada)</td></tr>
+                <tr><td>Nama &amp; No. HP Wali</td><td>Nama orang tua/wali dan nomor HP</td></tr>
+                <tr><td>Tahun Ajaran <span class="req">*</span></td><td>Tahun ajaran pendaftaran</td></tr>
+                <tr><td>Kelas <span class="req">*</span></td><td>Kelas/tingkatan siswa</td></tr>
+                <tr><td>Unit Kelas <span class="req">*</span></td><td>Unit kelas (A, B, dll.)</td></tr>
+                <tr><td>Status Aktif</td><td>Aktif / Tidak Aktif</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol class="steps" style="counter-reset:steps 2;">
+            <li class="step"><div class="step-body">Klik <strong>Simpan</strong>.</div></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 6.4 -->
+      <div class="section" id="sec64">
+        <div class="section-title"><span class="snum">6.4</span> Konfigurasi Ekskul</div>
+        <p>Mengonfigurasi kegiatan ekstrakurikuler per kelas dan mendaftarkan siswa ke ekskul tertentu.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kolom (Tabel Siswa)</th><th>Keterangan</th></tr></thead>
+            <tbody>
+              <tr><td>Kode &amp; Nama Siswa</td><td>Identitas siswa</td></tr>
+              <tr><td>Bulan Mulai</td><td>Bulan pertama siswa mengikuti ekskul</td></tr>
+              <tr><td>Bulan Selesai</td><td>Bulan terakhir (jika ada)</td></tr>
+              <tr><td>Tagihan Selanjutnya</td><td>Bulan penagihan berikutnya</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note" style="margin-top:10px;">
+          <div class="note-label">Cara Mengedit</div>
+          Klik <strong>Edit</strong> pada konfigurasi ekskul → tambah/hapus siswa → atur bulan mulai dan selesai → klik <strong>Simpan</strong>.
+        </div>
+      </div>
+
+      <!-- 6.5 -->
+      <div class="section" id="sec65">
+        <div class="section-title"><span class="snum">6.5</span> Uang SPP</div>
+        <p>Mengelola tarif SPP (uang sekolah bulanan) per kelas dan program (Bil/Nas). Tarif ini otomatis diambil saat membuat transaksi Pembayaran Bulanan.</p>
+        <ol class="steps">
+          <li class="step"><div class="step-body">Klik <strong>Informasi → Uang SPP</strong>. Tampil daftar tarif dengan informasi Kelas, Program, dan Nominal.</div></li>
+          <li class="step"><div class="step-body">Untuk menambah: klik <strong>Tambah</strong> → pilih <strong>Kelas</strong> dan <strong>Program</strong> → masukkan <strong>Nominal</strong> per bulan → <strong>Simpan</strong>.</div></li>
+          <li class="step"><div class="step-body">Untuk mengedit: klik <strong>Edit</strong> → ubah nominal → <strong>Simpan</strong>.</div></li>
+        </ol>
+      </div>
+
+      <!-- 6.6 -->
+      <div class="section" id="sec66">
+        <div class="section-title"><span class="snum">6.6</span> Uang Alat</div>
+        <p>Mengelola tarif uang alat (perlengkapan pembelajaran) per kelas dan program. Alur pengelolaan sama dengan Uang SPP: Tambah → pilih kelas &amp; program → masukkan nominal → Simpan.</p>
+        <div class="note">
+          <div class="note-label">Catatan</div>
+          Nominal uang alat dihitung per <strong>tahun</strong>, bukan per bulan. Sistem membagi otomatis saat membuat tagihan bulanan.
+        </div>
+      </div>
+
+      <!-- 6.7 -->
+      <div class="section" id="sec67">
+        <div class="section-title"><span class="snum">6.7</span> Uang Ekskul</div>
+        <p>Mengelola tarif biaya kegiatan ekstrakurikuler per bulan.</p>
+        <ol class="steps">
+          <li class="step"><div class="step-body">Klik <strong>Informasi → Uang Ekskul</strong>. Tampil daftar ekskul dengan nama kegiatan dan nominal biaya.</div></li>
+          <li class="step"><div class="step-body">Klik <strong>Tambah</strong> → masukkan <strong>Nama Ekskul</strong> dan <strong>Biaya</strong> per bulan → <strong>Simpan</strong>.</div></li>
+        </ol>
+      </div>
+
+      <!-- 6.8 -->
+      <div class="section" id="sec68">
+        <div class="section-title"><span class="snum">6.8</span> Data User <span style="font-size:0.7rem;font-weight:600;padding:2px 8px;background:var(--accent-light);color:var(--accent);border-radius:3px;margin-left:6px;vertical-align:middle;">Super Admin Only</span></div>
+        <p>Mengelola akun pengguna sistem TiKACore. Hanya dapat diakses oleh Super Admin.</p>
+
+        <div class="subsection">
+          <div class="subsection-title">Menambah User Baru</div>
+          <ol class="steps">
+            <li class="step"><div class="step-body">Klik <strong>Informasi → Data User</strong> → klik <strong>Tambah</strong>.</div></li>
+            <li class="step"><div class="step-body">Isi formulir:</div></li>
+          </ol>
+          <div class="table-wrap" style="margin:10px 0 10px 36px;">
+            <table>
+              <thead><tr><th>Field</th><th>Keterangan</th></tr></thead>
+              <tbody>
+                <tr><td>User ID <span class="req">*</span></td><td>ID unik untuk login. <strong>Tidak dapat diubah</strong> setelah dibuat.</td></tr>
+                <tr><td>Nama <span class="req">*</span></td><td>Nama lengkap pengguna</td></tr>
+                <tr><td>Peran <span class="req">*</span></td><td>Super Admin / Tata Usaha</td></tr>
+                <tr><td>Password <span class="req">*</span></td><td>Kata sandi awal</td></tr>
+                <tr><td>Status</td><td>Aktif / Tidak Aktif</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol class="steps" style="counter-reset:steps 2;">
+            <li class="step"><div class="step-body">Klik <strong>Simpan</strong>.</div></li>
+          </ol>
+          <div class="warn" style="margin-top:12px;">
+            <div class="warn-label">Perhatian</div>
+            User ID tidak dapat diubah setelah akun dibuat. Pastikan User ID yang dimasukkan sudah benar sebelum menyimpan.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 7 -->
+    <section class="chapter" id="bab7">
+      <div class="chapter-header">
+        <span class="ch-badge">BAB 7</span>
+        <h2 class="chapter-title">Modul Laporan</h2>
+      </div>
+      <p>Modul Laporan menghasilkan rekapitulasi transaksi dan daftar tagihan dalam format <strong>Excel (.xlsx)</strong> yang dapat diunduh langsung dari sistem.</p>
+
+      <!-- 7.1 -->
+      <div class="section" id="sec71">
+        <div class="section-title"><span class="snum">7.1</span> Laporan Transaksi</div>
+        <p>Menghasilkan laporan rekapitulasi transaksi berdasarkan jenis pembayaran dan rentang tanggal.</p>
+        <ol class="steps">
+          <li class="step"><div class="step-body">Klik <strong>Laporan → Laporan Transaksi</strong> di sidebar.</div></li>
+          <li class="step"><div class="step-body">Pilih <strong>Jenis Transaksi</strong> yang ingin dilaporkan (dapat memilih lebih dari satu): Pembayaran SPP, Alat, Retret, Ekskul, atau Lainnya.</div></li>
+          <li class="step"><div class="step-body">Pilih <strong>Tanggal Mulai</strong> dan <strong>Tanggal Selesai</strong>.</div></li>
+          <li class="step"><div class="step-body">Klik <strong>Unduh Laporan</strong> untuk mengunduh file Excel.</div></li>
+        </ol>
+        <div class="note">
+          <div class="note-label">Isi Laporan Excel</div>
+          Rekapitulasi transaksi berdasarkan jenis dan periode yang dipilih. Detail per transaksi: No. Transaksi, Kode Siswa, Nama Siswa, Kelas, Bulan, Nominal, Tanggal Dibuat.
+        </div>
+      </div>
+
+      <!-- 7.2 -->
+      <div class="section" id="sec72">
+        <div class="section-title"><span class="snum">7.2</span> Laporan Belum Lunas</div>
+        <p>Menghasilkan daftar siswa yang belum melunasi tagihan tertentu.</p>
+        <ol class="steps">
+          <li class="step"><div class="step-body">Klik <strong>Laporan → Laporan Belum Lunas</strong> di sidebar.</div></li>
+          <li class="step"><div class="step-body">Pilih <strong>Jenis Tagihan</strong>: SPP, Alat, Retret, Ekskul, atau Lainnya.</div></li>
+          <li class="step"><div class="step-body">Pilih <strong>Tahun Ajaran</strong> yang ingin dicek.</div></li>
+          <li class="step"><div class="step-body">Pilih <strong>Bulan</strong> jika diperlukan untuk jenis tagihan tertentu.</div></li>
+          <li class="step"><div class="step-body">Untuk tagihan Ekskul, pilih <strong>Jenis Ekskul</strong> spesifik melalui tombol filter.</div></li>
+          <li class="step"><div class="step-body">Klik <strong>Unduh Laporan</strong> untuk mengunduh file Excel.</div></li>
+        </ol>
+        <div class="note">
+          <div class="note-label">Isi Laporan Excel</div>
+          Daftar siswa yang belum lunas sesuai filter: Kode Siswa, Nama, Kelas, Jenis Tagihan, Bulan Belum Lunas, Nominal Tagihan.
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 8 -->
+    <section class="chapter" id="bab8">
+      <div class="chapter-header">
+        <span class="ch-badge">BAB 8</span>
+        <h2 class="chapter-title">Panduan Berdasarkan Peran Pengguna</h2>
+      </div>
+
+      <div class="section" id="sec81">
+        <div class="section-title"><span class="snum">8.1</span> Super Admin (ADM)</div>
+        <p>Super Admin memiliki akses penuh ke seluruh fitur TiKACore.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Modul</th><th>Akses</th></tr></thead>
+            <tbody>
+              <tr><td>Pembayaran Bulanan</td><td>Melihat (tab ADM &amp; TU), Membuat, Membatalkan transaksi</td></tr>
+              <tr><td>Penjualan Formulir</td><td>Melihat (tab ADM &amp; TU), Membuat, Membatalkan transaksi</td></tr>
+              <tr><td>Penjualan Barang</td><td>Melihat (tab ADM &amp; TU), Membuat, Membatalkan transaksi</td></tr>
+              <tr><td>Pemesanan Barang</td><td>Melihat (tab ADM &amp; TU), Membuat, Membatalkan transaksi</td></tr>
+              <tr><td>Data Barang</td><td>Melihat, Tambah, Edit</td></tr>
+              <tr><td>Kategori Barang</td><td>Melihat, Tambah, Edit</td></tr>
+              <tr><td>Data Siswa</td><td>Melihat, Tambah, Edit</td></tr>
+              <tr><td>Konfigurasi Ekskul</td><td>Melihat, Edit</td></tr>
+              <tr><td>Uang SPP / Alat / Ekskul</td><td>Melihat, Tambah, Edit</td></tr>
+              <tr><td>Data User</td><td>Melihat, Tambah, Edit</td></tr>
+              <tr><td>Laporan Transaksi</td><td>Unduh</td></tr>
+              <tr><td>Laporan Belum Lunas</td><td>Unduh</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section" id="sec82">
+        <div class="section-title"><span class="snum">8.2</span> Tata Usaha (TU)</div>
+        <p>Tata Usaha dapat membuat dan melihat transaksi, namun <strong>tidak dapat membatalkan</strong> transaksi atau mengakses Data User.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Modul</th><th>Akses</th></tr></thead>
+            <tbody>
+              <tr><td>Pembayaran Bulanan</td><td>Melihat (tab Selesai &amp; Dibatalkan), Membuat transaksi</td></tr>
+              <tr><td>Penjualan Formulir</td><td>Melihat, Membuat transaksi</td></tr>
+              <tr><td>Penjualan Barang</td><td>Melihat, Membuat transaksi</td></tr>
+              <tr><td>Pemesanan Barang</td><td>Melihat, Membuat transaksi</td></tr>
+              <tr><td>Data Barang</td><td>Melihat saja</td></tr>
+              <tr><td>Kategori Barang</td><td>Melihat saja</td></tr>
+              <tr><td>Data Siswa</td><td>Melihat saja</td></tr>
+              <tr><td>Konfigurasi Ekskul</td><td>Melihat saja</td></tr>
+              <tr><td>Uang SPP / Alat / Ekskul</td><td>Melihat saja</td></tr>
+              <tr><td>Data User</td><td>Tidak dapat diakses</td></tr>
+              <tr><td>Laporan Transaksi</td><td>Unduh</td></tr>
+              <tr><td>Laporan Belum Lunas</td><td>Unduh</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warn" style="margin-top:12px;">
+          <div class="warn-label">Penting</div>
+          Tata Usaha tidak memiliki akses ke menu <strong>Data User</strong> dan tidak dapat membatalkan transaksi apapun. Untuk pembatalan, hubungi Super Admin.
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="chapter" id="faq">
+      <div class="chapter-header">
+        <span class="ch-badge" style="background:var(--amber);">FAQ</span>
+        <h2 class="chapter-title">Pertanyaan Umum</h2>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Mengapa data SPP/Alat siswa tidak muncul saat membuat pembayaran bulanan?</div>
+        <div class="faq-a">Pastikan tarif SPP/Alat untuk kelas dan program siswa tersebut sudah dikonfigurasikan di <strong>Informasi → Uang SPP</strong> / <strong>Uang Alat</strong>. Hubungi Super Admin jika tarif belum tersedia.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Mengapa bulan tertentu ditampilkan sebagai "Lunas" padahal belum dibayar?</div>
+        <div class="faq-a">Bulan yang ditandai Lunas berarti sudah tercatat dalam sistem sebagai sudah dibayarkan. Hubungi Super Admin untuk memeriksa riwayat transaksi terkait.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Bagaimana cara mengunduh bukti transaksi lama?</div>
+        <div class="faq-a">Buka halaman <strong>Daftar Riwayat Transaksi</strong>, temukan transaksi yang diinginkan, lalu klik ikon unduh pada kolom <em>Cetak Bukti</em>. Anda juga dapat membuka halaman Detail Transaksi dan klik tombol <strong>Unduh Tagihan</strong>.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Apa yang dimaksud dengan "Pembayaran 1 Tahun" pada seksi SPP/Alat?</div>
+        <div class="faq-a">Apabila dicentang, semua bulan dalam tahun ajaran yang belum lunas akan otomatis dipilih dan total tagihan dihitung secara kumulatif sekaligus.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Bagaimana cara mengganti password?</div>
+        <div class="faq-a">Klik nama pengguna di pojok kanan atas → <strong>Profil Saya</strong> → klik <strong>Ganti Password</strong> → masukkan password baru dan konfirmasi → klik <strong>Simpan</strong>.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Mengapa tombol "Batalkan Transaksi" tidak muncul?</div>
+        <div class="faq-a">Tombol Batalkan Transaksi hanya tersedia untuk pengguna dengan peran <strong>Super Admin</strong>. Jika Anda adalah Tata Usaha, hubungi Super Admin untuk melakukan pembatalan.</div>
+      </div>
+    </section>
+
+    <div class="doc-footer">
+      Dokumen ini akan diperbarui seiring dengan pengembangan fitur TiKACore.<br>
+      Untuk bantuan lebih lanjut, hubungi tim TiKACore.
+    </div>
+
+  </div>
+</main>
+
+<script>
+function toggleNav(idx) {
+  const item = document.getElementById('nav-' + idx);
+  const isOpen = item.classList.contains('open');
+  item.classList.toggle('open', !isOpen);
+}
+
+// Highlight active chapter in sidebar on scroll
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-sub li a');
+const navBtns = document.querySelectorAll('.nav-chapter-btn');
+
+const chapterMap = {
+  'bab1': 0, 'bab2': 0, 'bab3': 0, 'bab4': 0, 'peran': 0,
+  'bab5': 1, 'sec51': 1, 'sec52': 1, 'sec53': 1, 'sec54': 1,
+  'bab6': 2, 'sec61': 2, 'sec62': 2, 'sec63': 2, 'sec64': 2, 'sec65': 2, 'sec66': 2, 'sec67': 2, 'sec68': 2,
+  'bab7': 3, 'sec71': 3, 'sec72': 3,
+  'bab8': 4, 'sec81': 4, 'sec82': 4,
+  'faq': 5
+};
+
+let lastActive = -1;
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      const chIdx = chapterMap[id];
+      if (chIdx !== undefined && chIdx !== lastActive) {
+        navBtns.forEach((b,i) => b.classList.toggle('active', i === chIdx));
+        lastActive = chIdx;
+        const navItem = document.getElementById('nav-' + chIdx);
+        if (navItem && !navItem.classList.contains('open')) {
+          navItem.classList.add('open');
+        }
+      }
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+document.querySelectorAll('section[id]').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
