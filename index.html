@@ -912,9 +912,19 @@ hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
                 <tr><td>Tahun Ajaran</td><td>Terisi otomatis</td></tr>
                 <tr><td>Tagihan per Bulan</td><td>Nominal SPP per bulan (Rupiah)</td></tr>
                 <tr><td>Pengurangan (Diskon)</td><td>Ditampilkan jika siswa memiliki diskon SPP</td></tr>
-                <tr><td>Denda</td><td>Masukkan nominal denda keterlambatan jika ada</td></tr>
+                <tr><td>Denda</td><td>Masukkan nominal denda keterlambatan jika ada. Denda dapat diisi <strong>dengan atau tanpa</strong> memilih bulan SPP.</td></tr>
               </tbody>
             </table>
+          </div>
+          <div class="note" style="margin-top:10px;">
+            <div class="note-label">Denda tanpa Bulan SPP</div>
+            Untuk mencatat denda saja (misalnya denda keterlambatan bulan yang sudah lunas), centang <strong>SPP</strong> pada Jenis Tagihan, isi nominal <strong>Denda</strong>, dan biarkan semua bulan SPP tidak dicentang. Denda akan:
+            <ul style="margin:6px 0 0 18px;">
+              <li>ikut terhitung di <strong>Total Tagihan</strong> dan tampil sebagai <strong>Denda SPP</strong> di Ringkasan Tagihan (form dan halaman detail transaksi),</li>
+              <li>tercantum sebagai baris <strong>Denda SPP</strong> di bukti / tagihan PDF,</li>
+              <li>masuk ke kolom <strong>Denda SPP</strong> pada Laporan Transaksi.</li>
+            </ul>
+            Mencatat denda saja <strong>tidak</strong> menandai bulan SPP mana pun sebagai Lunas.
           </div>
 
           <p style="margin-top:14px;font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted);">Detail Seksi Lain-lain (Ekskul &amp; Lainnya)</p>
@@ -1324,6 +1334,10 @@ hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
       <div class="faq-item">
         <div class="faq-q">Apa yang dimaksud dengan "Pembayaran 1 Tahun" pada seksi SPP/Alat?</div>
         <div class="faq-a">Apabila dicentang, semua bulan dalam tahun ajaran yang belum lunas akan otomatis dipilih dan total tagihan dihitung secara kumulatif sekaligus.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Bagaimana cara mencatat denda saja tanpa membayar SPP bulan apa pun?</div>
+        <div class="faq-a">Centang <strong>SPP</strong> pada Jenis Tagihan, isi nominal <strong>Denda</strong>, dan jangan centang bulan SPP mana pun. Denda tetap tersimpan dan tampil sebagai <strong>Denda SPP</strong> di Ringkasan Tagihan, bukti PDF, dan Laporan Transaksi, tanpa menandai bulan SPP sebagai Lunas.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Bagaimana cara mengganti password?</div>
