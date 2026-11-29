@@ -1235,6 +1235,13 @@ hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
           <div class="note-label">Isi Laporan Excel</div>
           Rekapitulasi transaksi berdasarkan jenis dan periode yang dipilih. Detail per transaksi: No. Transaksi, Kode Siswa, Nama Siswa, Kelas, Bulan, Nominal, Tanggal Dibuat.
         </div>
+        <div class="note">
+          <div class="note-label">Sheet Ringkasan</div>
+          <ul>
+            <li><strong>Pemesanan Barang</strong> dan <strong>Penjualan Barang</strong>: sheet pertama <strong>Ringkasan</strong> berisi rekap total <strong>Jumlah (pcs)</strong> dan <strong>Total</strong> per barang, dikelompokkan per kategori (mis. Seragam SD → Celana Olah Raga SD No. 12 = 4 pcs). Cocok dipakai sebagai acuan pemesanan ke vendor. Detail per transaksi ada di sheet kedua.</li>
+            <li><strong>Semua Transaksi</strong>: sheet <strong>Ringkasan</strong> merinci Pembayaran Bulanan per kelas, serta Penjualan Barang dan Pemesanan Barang per kategori barang. Satu transaksi Penjualan Barang yang berisi barang dari beberapa kategori dihitung di setiap kategori tersebut, jadi jumlah transaksi per kategori bisa lebih besar dari jumlah totalnya (nominal Total tetap sesuai).</li>
+          </ul>
+        </div>
       </div>
 
       <!-- 7.2 -->
@@ -1342,6 +1349,10 @@ hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
       <div class="faq-item">
         <div class="faq-q">Bagaimana cara mencatat denda saja tanpa membayar SPP bulan apa pun?</div>
         <div class="faq-a">Centang <strong>SPP</strong> pada Jenis Tagihan, isi nominal <strong>Denda</strong>, dan jangan centang bulan SPP mana pun. Denda tetap tersimpan dan tampil sebagai <strong>Denda SPP</strong> di Ringkasan Tagihan, bukti PDF, dan Laporan Transaksi, tanpa menandai bulan SPP sebagai Lunas.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Bagaimana cara melihat total pemesanan per barang untuk dipesan ke vendor?</div>
+        <div class="faq-a">Buka <strong>Laporan → Laporan Transaksi</strong>, pilih <strong>Pemesanan Barang</strong> dan periode yang diinginkan, lalu unduh. Sheet pertama (<strong>Ringkasan</strong>) berisi total pcs dan nominal per barang, dikelompokkan per kategori seragam.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Bagaimana cara mengganti password?</div>
